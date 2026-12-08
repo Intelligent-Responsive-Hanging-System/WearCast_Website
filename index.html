@@ -1,0 +1,897 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WearCast | An Intelligent Weather Responsive Hanging System</title>
+
+<style>
+:root {
+  --forest: #263d32;
+  --wood: #9a7657;
+  --text: #303b30;
+  --muted: #657267;
+  --normal: #22c55e;
+  --hot: #ef4444;
+  --rain: #3b82f6;
+  --cold: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #303b30;
+  background-color: #d9e8f2;
+  background-image:
+    linear-gradient(
+      rgba(230, 241, 247, 0.18),
+      rgba(230, 241, 247, 0.18)
+    ),
+    url("./wearcast-background.jpg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+  padding: 24px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.brand {
+  color: #000000;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.brand span {
+  color: #ffffff;
+}
+
+.tagline {
+  color: #40574f;
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.connection {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 30px;
+  background: rgba(255, 253, 248, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.connection-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d6ad4d;
+}
+
+.section-heading {
+  margin: 28px 0 14px;
+}
+
+.section-heading h2 {
+  color: var(--forest);
+  font-size: 22px;
+}
+
+.section-heading p {
+  margin-top: 3px;
+  color: #465e59;
+  font-size: 13px;
+}
+
+.card {
+  min-width: 0;
+  padding: 23px;
+  border-radius: 18px;
+  background: rgba(255, 253, 248, 0.73);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 28px rgba(38, 61, 50, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease,
+              background 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 253, 248, 0.88);
+  box-shadow: 0 14px 32px rgba(38, 61, 50, 0.15);
+}
+
+.card-label {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.info-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.condition-card {
+  min-height: 330px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.condition-circle {
+  width: 145px;
+  height: 145px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  margin: 20px 0;
+  background: transparent;
+  border: 7px solid rgba(237, 240, 230, 0.9);
+  box-shadow: 0 4px 16px rgba(38, 61, 50, 0.12);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.condition-card:hover .condition-circle {
+  transform: scale(1.05);
+}
+
+.condition-card h2 {
+  color: var(--forest);
+  font-size: 25px;
+}
+
+.description {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.temperature-card,
+.updated-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.temperature {
+  margin-top: 4px;
+  color: var(--forest);
+  font-size: 35px;
+  font-weight: 800;
+}
+
+.temperature-icon,
+.clock-icon {
+  font-size: 28px;
+}
+
+.updated-time {
+  margin-top: 4px;
+  color: var(--forest);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.legend-card h3 {
+  margin-bottom: 14px;
+  color: var(--forest);
+  font-size: 15px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 13px 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.led {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.green {
+  background: var(--normal);
+}
+
+.red {
+  background: var(--hot);
+}
+
+.blue {
+  background: var(--rain);
+}
+
+.white {
+  background: var(--cold);
+  border: 1px solid #9ca3af;
+}
+
+.tip-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  border-radius: 18px;
+  background: rgba(220, 229, 212, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: transform 0.25s ease, background 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.tip-card:hover {
+  transform: translateY(-3px);
+  background: rgba(220, 229, 212, 0.95);
+  box-shadow: 0 10px 25px rgba(38, 61, 50, 0.12);
+}
+
+.tip-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: rgba(255, 253, 248, 0.9);
+  font-size: 27px;
+}
+
+.tip-card h3 {
+  margin-bottom: 3px;
+  color: var(--forest);
+  font-size: 15px;
+}
+
+.tip-card p {
+  color: #465e59;
+  font-size: 13px;
+}
+
+.location-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 18px;
+}
+
+.location-name {
+  margin-top: 5px;
+  color: var(--forest);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.change-button {
+  flex-shrink: 0;
+  padding: 10px 16px;
+  border: 1px solid rgba(82, 107, 82, 0.4);
+  border-radius: 9px;
+  background: rgba(255, 253, 248, 0.65);
+  color: var(--forest);
+  font-size: 12px;
+  font-weight: 700;
+  transition: transform 0.2s ease, background 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.change-button:hover {
+  transform: translateY(-2px);
+  background: #dce5d4;
+  box-shadow: 0 5px 14px rgba(38, 61, 50, 0.12);
+}
+
+.change-button:focus-visible {
+  outline: 3px solid var(--wood);
+  outline-offset: 3px;
+}
+
+.demo-note {
+  margin-top: 17px;
+  color: #465e59;
+  font-size: 11px;
+  text-align: center;
+}
+
+footer {
+  padding: 25px 0 5px;
+  color: #465e59;
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .container {
+    padding: 16px;
+  }
+
+  header {
+    align-items: flex-start;
+    margin-bottom: 22px;
+  }
+
+  .brand {
+    font-size: 24px;
+  }
+
+  .tagline {
+    max-width: 220px;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .connection {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .condition-card {
+    min-height: 280px;
+  }
+
+  .condition-circle {
+    width: 125px;
+    height: 125px;
+  }
+
+  .temperature {
+    font-size: 30px;
+  }
+
+  .section-heading h2 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 390px) {
+  .container {
+    padding: 11px;
+  }
+
+  .card {
+    padding: 17px;
+  }
+
+  .tagline {
+    max-width: 180px;
+  }
+
+  .location-card {
+    align-items: flex-start;
+  }
+
+  .change-button {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<main class="container">
+
+<header>
+  <div>
+    <div class="brand">Wear<span>Cast</span></div>
+    <div class="tagline">An Intelligent Weather Responsive Hanging System</div>
+  </div>
+
+  <div class="connection">
+    <span class="connection-dot"></span>
+    Live Weather
+  </div>
+</header>
+
+<div class="section-heading">
+  <h2>Your Weather Dashboard</h2>
+  <p>Everything you need, at a glance.</p>
+</div>
+
+<section class="dashboard">
+
+  <div class="card condition-card">
+    <p class="card-label">Hook is currently showing</p>
+
+    <div
+      class="condition-circle"
+      id="conditionIcon"
+      role="img"
+      aria-label="LED indicator">
+    </div>
+
+    <h2 id="conditionTitle">Loading weather...</h2>
+
+    <p class="description" id="conditionDescription">
+      Getting the latest weather information.
+    </p>
+  </div>
+
+  <div class="info-column">
+
+    <div class="card temperature-card">
+      <div>
+        <p class="card-label">Current Temperature</p>
+        <div class="temperature" id="temperature">--°C</div>
+      </div>
+      <div class="temperature-icon" aria-hidden="true">🌡️</div>
+    </div>
+
+    <div class="card updated-card">
+      <div>
+        <p class="card-label">Last Updated</p>
+        <p class="updated-time" id="updatedTime">--:--</p>
+      </div>
+      <span class="clock-icon" aria-hidden="true">🕒</span>
+    </div>
+
+    <div class="card legend-card">
+      <h3>What each color means</h3>
+
+      <div class="legend-item">
+        <span class="led green"></span>
+        <span>Green — Normal weather, comfortable conditions</span>
+      </div>
+
+      <div class="legend-item">
+        <span class="led red"></span>
+        <span>Red — Sunny or hot, dress light</span>
+      </div>
+
+      <div class="legend-item">
+        <span class="led blue"></span>
+        <span>Blue — Rain expected, bring an umbrella</span>
+      </div>
+
+      <div class="legend-item">
+        <span class="led white"></span>
+        <span>White — Cold weather, bring a warm layer</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-heading">
+  <h2>Today's Clothing Tip</h2>
+  <p>Weather-aware suggestions for your day.</p>
+</div>
+
+<section class="tip-card">
+  <div class="tip-icon" id="tipIcon" aria-hidden="true">🌤️</div>
+  <div>
+    <h3 id="tipTitle">Checking the weather...</h3>
+    <p id="tipDescription">
+      Your clothing suggestion will appear here.
+    </p>
+  </div>
+</section>
+
+<section class="card location-card">
+  <div>
+    <p class="card-label">Your Selected Location</p>
+    <div class="location-name" id="locationName">
+      📍 Imus City, Cavite
+    </div>
+  </div>
+
+  <button
+    class="change-button"
+    type="button"
+    onclick="changeLocation()">
+    Change Location
+  </button>
+</section>
+
+<p class="demo-note" id="statusNote">
+  Live weather data powered by Open-Meteo. Connecting to WearCast device...
+</p>
+
+<footer>
+  WearCast · See the Weather. Wear the Smart Choice
+</footer>
+
+</main>
+
+<script>
+
+
+// ESP32 CONNECTION
+
+const ESP32_URL = "http://10.19.127.187";
+
+
+// DEFAULT LOCATION
+
+let selectedLocation = {
+  name: "Imus City, Cavite",
+  latitude: 14.4297,
+  longitude: 120.9367
+};
+
+
+
+
+
+function classifyWeather(temperature, weatherCode, rain) {
+
+  const isRaining =
+    rain > 0 ||
+    (weatherCode >= 51 && weatherCode <= 67) ||
+    (weatherCode >= 80 && weatherCode <= 82) ||
+    (weatherCode >= 95 && weatherCode <= 99);
+
+  // RAIN - BLUE
+  if (isRaining) {
+    return {
+      color: "#3b82f6",
+      led: "BLUE",
+      title: "Rain Expected",
+      description: "Bring an umbrella today.",
+      icon: "☂️",
+      tipTitle: "Bring an umbrella",
+      tipDescription: "Prepare for possible rain before leaving home."
+    };
+  }
+
+  // COLD - WHITE
+  if (temperature <= 20) {
+    return {
+      color: "#ffffff",
+      led: "WHITE",
+      title: "Cold Weather",
+      description: "A warm layer may be needed.",
+      icon: "🧥",
+      tipTitle: "Bring a jacket",
+      tipDescription: "Wear something warm before going outside."
+    };
+  }
+
+  // HOT - RED
+  if (temperature >= 30) {
+    return {
+      color: "#ef4444",
+      led: "RED",
+      title: "Hot Weather",
+      description: "Dress light and stay hydrated.",
+      icon: "☀️",
+      tipTitle: "Wear light clothing",
+      tipDescription: "Stay cool and drink enough water."
+    };
+  }
+
+  // NORMAL - GREEN
+  return {
+    color: "#22c55e",
+    led: "GREEN",
+    title: "Normal Weather",
+    description: "The weather is comfortable today.",
+    icon: "🌤️",
+    tipTitle: "Comfortable weather",
+    tipDescription: "Wear something comfortable for the day."
+  };
+}
+
+
+// GET LIVE WEATHER DATA FOR WEBSITE
+
+async function getWeather() {
+
+  const { latitude, longitude } = selectedLocation;
+
+  const url =
+    `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,rain,weather_code&timezone=Asia%2FManila`;
+
+  try {
+
+    document.getElementById("conditionTitle").textContent =
+      "Updating weather...";
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error("Weather request failed.");
+    }
+
+    const data = await response.json();
+    const current = data.current;
+
+    const temperature = current.temperature_2m;
+    const humidity = current.relative_humidity_2m;
+    const rain = current.rain;
+    const weatherCode = current.weather_code;
+
+    const result = classifyWeather(
+      temperature,
+      weatherCode,
+      rain
+    );
+
+    // UPDATE TEMPERATURE
+    document.getElementById("temperature").textContent =
+      `${temperature}°C`;
+
+    // UPDATE WEATHER CONDITION
+    document.getElementById("conditionTitle").textContent =
+      result.title;
+
+    document.getElementById("conditionDescription").textContent =
+      result.description;
+
+    // UPDATE WEBSITE LED INDICATOR
+    const circle = document.getElementById("conditionIcon");
+
+    circle.style.backgroundColor = result.color;
+
+    circle.setAttribute(
+      "aria-label",
+      `${result.led} LED indicator`
+    );
+
+    // UPDATE CLOTHING TIP
+    document.getElementById("tipIcon").textContent =
+      result.icon;
+
+    document.getElementById("tipTitle").textContent =
+      result.tipTitle;
+
+    document.getElementById("tipDescription").textContent =
+      result.tipDescription;
+
+    // UPDATE TIME
+    document.getElementById("updatedTime").textContent =
+      new Date().toLocaleTimeString([], {
+        hour: "numeric",
+        minute: "2-digit"
+      });
+
+    // UPDATE LOCATION
+    document.getElementById("locationName").textContent =
+      "📍 " + selectedLocation.name;
+
+    document.getElementById("statusNote").textContent =
+      "Live weather data powered by Open-Meteo.";
+
+    console.log("WearCast Weather:", {
+      location: selectedLocation.name,
+      temperature,
+      humidity,
+      rain,
+      weatherCode,
+      LED: result.led
+    });
+
+  } catch (error) {
+
+    console.error("Weather error:", error);
+
+    document.getElementById("conditionTitle").textContent =
+      "Weather unavailable";
+
+    document.getElementById("conditionDescription").textContent =
+      "Please check your internet connection and try again.";
+
+    document.getElementById("statusNote").textContent =
+      "Unable to retrieve live weather data. Please try again.";
+
+  }
+}
+
+
+// SEND SELECTED LOCATION TO ESP32
+
+async function sendLocationToESP32() {
+
+  const statusNote = document.getElementById("statusNote");
+
+  statusNote.textContent =
+    "Sending selected location to WearCast device...";
+
+  try {
+
+    const response = await fetch(`${ESP32_URL}/location`, {
+
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify({
+        latitude: selectedLocation.latitude,
+        longitude: selectedLocation.longitude,
+        name: selectedLocation.name
+      })
+
+    });
+
+    if (!response.ok) {
+      throw new Error(`ESP32 returned HTTP ${response.status}`);
+    }
+
+    const result = await response.json();
+
+    console.log("ESP32 Response:", result);
+
+    statusNote.textContent =
+      `WearCast device connected. Selected location: ${selectedLocation.name}`;
+
+    return true;
+
+  } catch (error) {
+
+    console.error("ESP32 connection error:", error);
+
+    statusNote.textContent =
+      "Website weather is working, but ESP32 connection failed. Check Wi-Fi and browser permissions.";
+
+    return false;
+
+  }
+}
+
+
+// SEARCH FOR PHILIPPINE LOCATIONS
+
+
+async function changeLocation() {
+
+  const city = prompt(
+    "Enter a city or municipality in the Philippines (example: Baguio, Manila, Tagaytay):"
+  );
+
+  if (!city || !city.trim()) {
+    return;
+  }
+
+  try {
+
+    document.getElementById("conditionTitle").textContent =
+      "Searching location...";
+
+    const searchURL =
+      `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=10&language=en&format=json`;
+
+    const response = await fetch(searchURL);
+
+    if (!response.ok) {
+      throw new Error("Location search failed.");
+    }
+
+    const data = await response.json();
+
+    if (!data.results || data.results.length === 0) {
+
+      alert("Location not found. Please try another city or municipality.");
+
+      await getWeather();
+      return;
+    }
+
+    // ONLY ACCEPT PHILIPPINE LOCATIONS
+    const results = data.results.filter(
+      place => place.country_code === "PH"
+    );
+
+    if (results.length === 0) {
+
+      alert("No matching Philippine location found.");
+
+      await getWeather();
+      return;
+    }
+
+   
+    const place = results[0];
+
+    selectedLocation = {
+      name: `${place.name}, ${place.admin1 || "Philippines"}`,
+      latitude: place.latitude,
+      longitude: place.longitude
+    };
+
+   
+    await getWeather();
+
+  
+    await sendLocationToESP32();
+
+  } catch (error) {
+
+    console.error("Location error:", error);
+
+    alert("Unable to search location. Please try again.");
+
+    await getWeather();
+
+  }
+}
+
+
+
+async function initializeWearCast() {
+
+  // Load default Imus weather on the website
+  await getWeather();
+
+
+  await sendLocationToESP32();
+
+}
+
+initializeWearCast();
+
+
+
+setInterval(getWeather, 30000);
+
+</script>
+
+</body>
+</html>
